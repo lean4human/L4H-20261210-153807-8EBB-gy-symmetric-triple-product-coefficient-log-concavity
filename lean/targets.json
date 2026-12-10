@@ -24,6 +24,30 @@
           "value": "该问题考察输入序列的强逐系数对数凹性是否能控制对称多项式三重乘积差的相邻系数不等式，将针对特定 q-斯特林数输入的同类问题推广至任意多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The predecessor bound on p. 15 uses x₀ in the strong comparison. Each prefix starts at x₁. Zero-degree symmetric factors are one, the weak triple bounds allow equality, and outputs of degree at most one have no interior coefficient index.",
+        "correspondence": {
+          "conclusion": "Both outputs satisfy the adjacent coefficient inequalities at every interior index. The frozen target states this universal conjunction.",
+          "correspondence": "The coefficientwise order tests g−f, the strong input relation shifts the left index by one, and the output determinant has the same direction as the adjacent inequality in §1.",
+          "definitions": "The source uses elementary and complete homogeneous symmetric polynomials on consecutive prefixes beginning at x₁. The frozen code evaluates Mathlib’s versions and uses the signed products from p. 15.",
+          "hypotheses": "The input is a sequence in ℝ[q] with the coefficientwise comparison for every pair satisfying the source index guard. The admissible triples satisfy 1≤j≤p≤n.",
+          "reviewer": "site-review-D_x7xM-oFBXsihKK7BC5vVszE7hRAMEWwV0v5PpTcik",
+          "scope": "The positive proposition records the p. 16 arbitrary-input coefficient question. The p. 15 coefficient nonnegativity conjecture and the particular q-Stirling and row questions have separate source coordinates.",
+          "source_statement": "Gy’s unnumbered question in §5, printed p. 16, asks whether both coefficient sequences are log-concave for every strongly q-log-concave polynomial input and every choice of the indices given on p. 15."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the prefix, coefficient order, strong condition, differences and output predicate there. The separately pinned Trureturing result is the reference for the later disproof.",
+        "domains": "The input domain is ℕ → Polynomial ℝ, and the triple domain is the positive integer chain represented by natural guards. Real coefficient order governs both the input comparisons and the output determinants.",
+        "evidence": {
+          "audit_sha256": "339f834b860a90ac01388b9ef02283ffea97a2dc38aa51d78807636d18ca3db7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0526439e4faa6209c05229f620ae64e4c69ea215ed2018ff0608a4f9e70abc87"
+        },
+        "nonvacuity": "The constant sequence xₖ=1 satisfies the strong premise for every pair. The triple (3,2,1) satisfies the index guards, and the registered elementary counterexample uses an output of degree at least two.",
+        "preparer": "site-publication-2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
+        "reviewer": "site-review-D_x7xM-oFBXsihKK7BC5vVszE7hRAMEWwV0v5PpTcik",
+        "source_sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840",
+        "target_digest": "9022ae24a4a79a25223636a82d8f20ac645083b237e4cc95bca7e5b88ea03b1d"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
         "sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9022ae24a4a79a25223636a82d8f20ac645083b237e4cc95bca7e5b88ea03b1d"
     }
   }
