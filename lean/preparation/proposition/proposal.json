@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x=(x_k)$ be as in the assumptions, and write $X_m=(x_1,\\ldots,x_m)$. Let $e_d$ and $h_d$ denote the elementary and complete homogeneous symmetric polynomials of degree $d$, respectively, with $e_0=h_0=1$.",
+      "id": "prefix-and-symmetric-polynomials",
+      "lean_fragment": "def GyC51Target.inputPrefix (x : ℕ → Polynomial ℝ) (m : ℕ) (i : Fin m) : Polynomial ℝ :=\n  x (i.val + 1)\n\ndef GyC51Target.qLe (f g : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, 0 ≤ (g - f).coeff k\n\ndef GyC51Target.StronglyQLogConcave (x : ℕ → Polynomial ℝ) : Prop :=\n  ∀ i r : ℕ, i ≤ r → GyC51Target.qLe (x i * x (r + 1)) (x (i + 1) * x r)\n\nnoncomputable def GyC51Target.e (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n  MvPolynomial.eval (GyC51Target.inputPrefix x m)\n    (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)\n\nnoncomputable def GyC51Target.h (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n  MvPolynomial.eval (GyC51Target.inputPrefix x m)\n    (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $f,g\\in\\mathbb R[q]$, write $f\\le_q g$ if every coefficient of $g-f$ is nonnegative.",
+      "id": "coefficientwise-order",
+      "lean_fragment": "def GyC51Target.qLe (f g : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, 0 ≤ (g - f).coeff k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x=(x_k)$ be strongly $q$-log-concave, meaning $x_{i+1}x_r\\ge_q x_i x_{r+1}$ for all integers $0\\le i\\le r$. The paper labels the input sequence by $k\\ge1$ and gives the strong inequality with the predecessor index allowed to be zero. Accordingly, the formal target uses $x:\\mathbb N\\to\\mathbb R[q]$, including $x_0$ for this boundary inequality, and starts each symmetric-polynomial prefix at $x_1$.",
+      "id": "strong-input-condition",
+      "lean_fragment": "def GyC51Target.StronglyQLogConcave (x : ℕ → Polynomial ℝ) : Prop :=\n  ∀ i r : ℕ, i ≤ r → GyC51Target.qLe (x i * x (r + 1)) (x (i + 1) * x r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers satisfy $1\\le j\\le p\\le n$.",
+      "id": "admissible-indices",
+      "lean_fragment": "    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "E_x^{n,p,j}(q)\n&=e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&\\quad-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n),\\\\",
+      "id": "elementary-difference",
+      "lean_fragment": "noncomputable def GyC51Target.E (x : ℕ → Polynomial ℝ) (n p j : ℕ) : Polynomial ℝ :=\n  GyC51Target.e x n (n - p) * GyC51Target.e x p (p - j) *\n      GyC51Target.e x (n - 1) (n - j) -\n    GyC51Target.e x (n - 1) (n - p) * GyC51Target.e x (p - 1) (p - j) *\n      GyC51Target.e x n (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_x^{n,p,j}(q)\n&=h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&\\quad-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).",
+      "id": "homogeneous-difference",
+      "lean_fragment": "noncomputable def GyC51Target.H (x : ℕ → Polynomial ℝ) (n p j : ℕ) : Polynomial ℝ :=\n  GyC51Target.h x p (n - p) * GyC51Target.h x j (p - j) *\n      GyC51Target.h x (j + 1) (n - j) -\n    GyC51Target.h x (p + 1) (n - p) * GyC51Target.h x (j + 1) (p - j) *\n      GyC51Target.h x j (n - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A polynomial $f(q)=\\sum_{k=0}^{D}a_k q^k$ has a log-concave coefficient sequence if $a_k^2\\ge a_{k-1}a_{k+1}$ at every interior index $1\\le k<D$, where $D$ is its degree (with the condition vacuous for zero and constant polynomials).",
+      "id": "adjacent-coefficients",
+      "lean_fragment": "def GyC51Target.CoeffLogConcave (f : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k < f.natDegree →\n    0 ≤ f.coeff k ^ 2 - f.coeff (k - 1) * f.coeff (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gy asks whether for every such $x$ and every such choice of $n,p,j$, the coefficient sequences of both $E_x^{n,p,j}(q)$ and $H_x^{n,p,j}(q)$ are log-concave.",
+      "id": "joint-universal-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Polynomial ℝ, GyC51Target.StronglyQLogConcave x →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      GyC51Target.CoeffLogConcave (GyC51Target.E x n p j) ∧\n      GyC51Target.CoeffLogConcave (GyC51Target.H x n p j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents both differences on the source prefixes and tests every interior coefficient of each difference for every admissible sequence and index triple.",
+      "credit": "René Gy posed the question and supplied the two differences. Trureturing subsequently formalized a counterexample to the joint assertion through its elementary component.",
+      "motivation": "Gy asks whether the coefficient log-concavity observed for particular q-Stirling differences extends to differences built from arbitrary strongly q-log-concave polynomial inputs.",
+      "statement": "Let $x=(x_k)$ be as in the assumptions, and write $X_m=(x_1,\\ldots,x_m)$. Let $e_d$ and $h_d$ denote the elementary and complete homogeneous symmetric polynomials of degree $d$, respectively, with $e_0=h_0=1$. For $1\\le j\\le p\\le n$, define\n\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n&=e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&\\quad-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n),\\\\\nH_x^{n,p,j}(q)\n&=h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&\\quad-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}\n$$\n\nA polynomial $f(q)=\\sum_{k=0}^{D}a_k q^k$ has a log-concave coefficient sequence if $a_k^2\\ge a_{k-1}a_{k+1}$ at every interior index $1\\le k<D$, where $D$ is its degree (with the condition vacuous for zero and constant polynomials).\n\nGy asks whether for every such $x$ and every such choice of $n,p,j$, the coefficient sequences of both $E_x^{n,p,j}(q)$ and $H_x^{n,p,j}(q)$ are log-concave.",
+      "title": "Gy’s question on coefficient log-concavity of symmetric polynomial triple-product differences"
+    },
+    "zh": {
+      "contribution": "Lean 以原文的各个前缀定义两种差式，并对每个合格序列、每组合法参数和各差式的每个内部系数下标保留相邻不等式。",
+      "credit": "René Gy 提出联合问题并定义两个差式。Trureturing 后来形式化了基本对称多项式差的反例，由此否证联合命题。",
+      "motivation": "Gy 在特定 q-斯特林数差式中观察到系数对数凹性，继而询问这一性质能否推广到任意强 q-对数凹的实系数多项式输入序列。",
+      "statement": "设 $x=(x_k)$ 满足下列假设，记 $X_m=(x_1,\\ldots,x_m)$。记 $e_d$ 和 $h_d$ 分别为 $d$ 次基本对称多项式和完全齐次对称多项式，并约定 $e_0=h_0=1$。对 $1\\le j\\le p\\le n$，定义\n\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n&=e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&\\quad-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n),\\\\\nH_x^{n,p,j}(q)\n&=h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&\\quad-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}\n$$\n\n称多项式 $f(q)=\\sum_{k=0}^{D}a_k q^k$ 的系数序列为对数凹的，如果对每个内部下标 $1\\le k<D$ 均有 $a_k^2\\ge a_{k-1}a_{k+1}$，其中 $D$ 为多项式的次数（零多项式及常数多项式的条件自动成立）。\n\nGy 提问：对任意满足假设的 $x$ 及任意上述 $n,p,j$，$E_x^{n,p,j}(q)$ 与 $H_x^{n,p,j}(q)$ 的系数序列是否均为对数凹的？",
+      "title": "Gy 关于对称多项式三重乘积差的系数对数凹性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153807-8EBB-gy-symmetric-triple-product-coefficient-log-concavity",
+  "review_scope": {
+    "boundary_cases": "The predecessor bound on p. 15 uses x₀ in the strong comparison. Each prefix starts at x₁. Zero-degree symmetric factors are one, the weak triple bounds allow equality, and outputs of degree at most one have no interior coefficient index.",
+    "correspondence": {
+      "conclusion": "Both outputs satisfy the adjacent coefficient inequalities at every interior index. The frozen target states this universal conjunction.",
+      "correspondence": "The coefficientwise order tests g−f, the strong input relation shifts the left index by one, and the output determinant has the same direction as the adjacent inequality in §1.",
+      "definitions": "The source uses elementary and complete homogeneous symmetric polynomials on consecutive prefixes beginning at x₁. The frozen code evaluates Mathlib’s versions and uses the signed products from p. 15.",
+      "hypotheses": "The input is a sequence in ℝ[q] with the coefficientwise comparison for every pair satisfying the source index guard. The admissible triples satisfy 1≤j≤p≤n.",
+      "reviewer": "site-review-D_x7xM-oFBXsihKK7BC5vVszE7hRAMEWwV0v5PpTcik",
+      "scope": "The positive proposition records the p. 16 arbitrary-input coefficient question. The p. 15 coefficient nonnegativity conjecture and the particular q-Stirling and row questions have separate source coordinates.",
+      "source_statement": "Gy’s unnumbered question in §5, printed p. 16, asks whether both coefficient sequences are log-concave for every strongly q-log-concave polynomial input and every choice of the indices given on p. 15."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the prefix, coefficient order, strong condition, differences and output predicate there. The separately pinned Trureturing result is the reference for the later disproof.",
+    "domains": "The input domain is ℕ → Polynomial ℝ, and the triple domain is the positive integer chain represented by natural guards. Real coefficient order governs both the input comparisons and the output determinants.",
+    "nonvacuity": "The constant sequence xₖ=1 satisfies the strong premise for every pair. The triple (3,2,1) satisfies the index guards, and the registered elementary counterexample uses an output of degree at least two.",
+    "preparer": "site-publication-2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
+    "reviewer": "site-review-D_x7xM-oFBXsihKK7BC5vVszE7hRAMEWwV0v5PpTcik",
+    "source_sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840",
+    "target_digest": "9022ae24a4a79a25223636a82d8f20ac645083b237e4cc95bca7e5b88ea03b1d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "§5, printed p. 16 (PDF p. 16), the unnumbered question beginning “More generally, one may ask whether it holds that if”; the order and the definitions of the two differences are in Conjecture 5.1 on p. 15.",
+    "path": "README.md",
+    "prior_credit": "René Gy posed the coefficient question in the published paper. Trureturing subsequently formalized a counterexample to the joint assertion, using the elementary symmetric polynomial difference at n = 3, p = 2, j = 1. The proof is the fixed declaration GyC51Settlement.result. Research and formalization contributions are attributed in the gy26c51 archive and its preregistration record.",
+    "revision": "2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
+    "sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840"
+  },
+  "source_digest": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840",
+  "sources": {
+    "README.md": {
+      "sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef GyC51Target.inputPrefix (x : ℕ → Polynomial ℝ) (m : ℕ) (i : Fin m) : Polynomial ℝ :=\n  x (i.val + 1)\n\ndef GyC51Target.qLe (f g : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, 0 ≤ (g - f).coeff k\n\ndef GyC51Target.StronglyQLogConcave (x : ℕ → Polynomial ℝ) : Prop :=\n  ∀ i r : ℕ, i ≤ r → GyC51Target.qLe (x i * x (r + 1)) (x (i + 1) * x r)\n\nnoncomputable def GyC51Target.e (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n  MvPolynomial.eval (GyC51Target.inputPrefix x m)\n    (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)\n\nnoncomputable def GyC51Target.h (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n  MvPolynomial.eval (GyC51Target.inputPrefix x m)\n    (MvPolynomial.hsymm (Fin m) (Polynomial ℝ) d)\n\nnoncomputable def GyC51Target.E (x : ℕ → Polynomial ℝ) (n p j : ℕ) : Polynomial ℝ :=\n  GyC51Target.e x n (n - p) * GyC51Target.e x p (p - j) *\n      GyC51Target.e x (n - 1) (n - j) -\n    GyC51Target.e x (n - 1) (n - p) * GyC51Target.e x (p - 1) (p - j) *\n      GyC51Target.e x n (n - j)\n\nnoncomputable def GyC51Target.H (x : ℕ → Polynomial ℝ) (n p j : ℕ) : Polynomial ℝ :=\n  GyC51Target.h x p (n - p) * GyC51Target.h x j (p - j) *\n      GyC51Target.h x (j + 1) (n - j) -\n    GyC51Target.h x (p + 1) (n - p) * GyC51Target.h x (j + 1) (p - j) *\n      GyC51Target.h x j (n - j)\n\ndef GyC51Target.CoeffLogConcave (f : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k < f.natDegree →\n    0 ≤ f.coeff k ^ 2 - f.coeff (k - 1) * f.coeff (k + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Polynomial ℝ, GyC51Target.StronglyQLogConcave x →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      GyC51Target.CoeffLogConcave (GyC51Target.E x n p j) ∧\n      GyC51Target.CoeffLogConcave (GyC51Target.H x n p j)\n",
+    "state": "preparing",
+    "target_digest": "9022ae24a4a79a25223636a82d8f20ac645083b237e4cc95bca7e5b88ea03b1d"
+  },
+  "target_id": "proposition"
+}

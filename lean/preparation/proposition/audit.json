@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 gives the empty alphabet. Degree zero contributes the unit through the empty selection, while positive degree has no selections when m=0.",
+      "clause": "prefix-and-symmetric-polynomials",
+      "conclusion": "The resulting e and h are the degree-d symmetric functions in precisely the first m entries, with degree-zero value one.",
+      "definitions": "Fin m positions map to x(i.val+1). Evaluation of esymm ranges over distinct selections, and evaluation of hsymm allows repetitions by multiset.",
+      "dependencies": "The definitions use Mathlib Fin, MvPolynomial.esymm, MvPolynomial.hsymm and MvPolynomial.eval over the real polynomial ring.",
+      "hypotheses": "All input entries lie in Polynomial ℝ. Evaluation makes sense independently of the strong q-log-concavity premise.",
+      "nonvacuity": "With m=2 the degree-one functions read x₁ and x₂, and their degree-two selections distinguish an ordinary pair from repeated choices.",
+      "quantifiers": "Each natural prefix length m and symmetric degree d may be used, and every variable position is a Fin m index.",
+      "scope_and_credit": "Gy recalls these symmetric functions and the prefix and unit conventions in §3, printed pp. 5–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficient zero is included. Indices beyond a polynomial’s support contribute zero to the comparison.",
+      "clause": "coefficientwise-order",
+      "conclusion": "The order f ≤_q g holds exactly when the coefficients of g − f are all nonnegative.",
+      "definitions": "qLe f g unfolds to 0 ≤ (g − f).coeff k for each k, which reads the coefficient of the difference in the source order.",
+      "dependencies": "Polynomial subtraction and coefficient extraction come from Mathlib and the inequality uses the ordinary order on ℝ.",
+      "hypotheses": "The comparison assumes only real polynomial operands. Individual operands may have signed coefficients.",
+      "nonvacuity": "For f=0 and g=1 the constant coefficient makes the comparison directional, and f=g also witnesses equality.",
+      "quantifiers": "Both operands are arbitrary real polynomials and the coefficient comparison is required at every natural degree.",
+      "scope_and_credit": "Gy recalls the coefficientwise order on printed p. 15 with reference to Sagan [7].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case i=r yields the adjacent square comparison. The case i=0 uses x₀, while symmetric prefixes begin at x₁.",
+      "clause": "strong-input-condition",
+      "conclusion": "For each i≤r the condition requires nonnegativity of every coefficient of xᵢ₊₁xᵣ − xᵢxᵣ₊₁.",
+      "definitions": "The ordered operands of qLe are xᵢxᵣ₊₁ and xᵢ₊₁xᵣ, so the product in the latter position is coefficientwise larger.",
+      "dependencies": "StronglyQLogConcave uses qLe and multiplication in Polynomial ℝ, with ℕ accounting for the lower bound on i.",
+      "hypotheses": "Every x entry lies in ℝ[q]. The input premise is this pairwise comparison with the full weak index order.",
+      "nonvacuity": "The constant sequence xₖ=1 fulfills the conditions for every index pair by equality of the two products.",
+      "quantifiers": "Gy’s source indices range over r ≥ a−1 ≥ 0. Writing a=i+1 gives each natural pair i≤r exactly once.",
+      "scope_and_credit": "The original inequality is on Gy’s p. 15. The auxiliary x₀ follows the archived reading of its printed predecessor bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guards ensure that n−p, p−j, n−j, n−1 and p−1 in the definitions agree with integer subtraction.",
+      "clause": "admissible-indices",
+      "conclusion": "Every admissible triple receives the two coefficient conditions in the conclusion of wishpool_target_prop.",
+      "definitions": "The natural type of n,p,j and the three guards represent exactly the source integers satisfying the same chain.",
+      "dependencies": "Nat comparison and subtraction implement the integer bounds and degrees once the displayed guards hold.",
+      "hypotheses": "The lower bound rules out j=0 and implies that p and n are positive. No strict separation of the three parameters is needed.",
+      "nonvacuity": "The triple (3,2,1) is admissible with strict internal gaps, and the triple (1,1,1) is admissible at the lower boundary.",
+      "quantifiers": "The theorem ranges over all triples n,p,j with 1≤j≤p≤n, including equality cases at either weak inequality.",
+      "scope_and_credit": "Gy states the chain in Conjecture 5.1 on p. 15 and refers back to the choice of n,p,j in the p. 16 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=p or p=j a zero-degree factor is one in each product and the remaining factors agree up to permutation.",
+      "clause": "elementary-difference",
+      "conclusion": "E is the product on prefixes n,p,n−1 minus the product on prefixes n−1,p−1,n, in Gy’s displayed order.",
+      "definitions": "The degrees n−p, p−j, n−j occur in both products. The prefix lengths are n,p,n−1 and n−1,p−1,n, respectively.",
+      "dependencies": "The calculation is in Polynomial ℝ and applies the elementary symmetric evaluation GyC51Target.e to each factor.",
+      "hypotheses": "The triple guard makes the five differences in the indices nonnegative. The strong input condition is the antecedent of the final assertion.",
+      "nonvacuity": "At (3,2,1) the degrees are (1,1,2) and the prefixes are (3,2,2) and (2,1,3), which exercise the degree and prefix changes.",
+      "quantifiers": "The formula is evaluated for the universally quantified polynomial sequence and every admissible triple n,p,j.",
+      "scope_and_credit": "Gy defines this difference in Conjecture 5.1 on p. 15 and reuses it in the p. 16 question about its coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=p or p=j the degree-zero factor in each term evaluates to one, and the other two factors cancel between products.",
+      "clause": "homogeneous-difference",
+      "conclusion": "H is the product on prefixes p,j,j+1 minus the product on prefixes p+1,j+1,j, in Gy’s displayed order.",
+      "definitions": "The degrees n−p, p−j, n−j occur in both products. The prefix lengths are p,j,j+1 and p+1,j+1,j, respectively.",
+      "dependencies": "Each factor uses GyC51Target.h, which is Mathlib’s complete homogeneous polynomial evaluated at the specified prefix.",
+      "hypotheses": "The same triple chain gives nonnegative degrees throughout. The strong premise belongs to the universal assertion that uses H.",
+      "nonvacuity": "At (3,2,1) the two products have degrees (1,1,2) on prefixes (2,1,2) and (3,2,1), so their prefix specifications differ.",
+      "quantifiers": "The polynomial H uses the same universally quantified sequence and the same bounded chain of indices as E.",
+      "scope_and_credit": "Gy supplies the homogeneous formula on printed p. 15 and includes the resulting coefficient sequence in the joint question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean assigns natDegree zero to zero and constant polynomials. A degree-one polynomial also has no interior index.",
+      "clause": "adjacent-coefficients",
+      "conclusion": "The conclusion is ordinary adjacent log-concavity of the coefficient list in increasing exponent order.",
+      "definitions": "Polynomial.coeff k is aₖ. Nonnegativity of aₖ²−aₖ₋₁aₖ₊₁ is the real inequality aₖ²≥aₖ₋₁aₖ₊₁.",
+      "dependencies": "Mathlib Polynomial.coeff and natDegree identify the list and its upper bound, and the result uses subtraction and order in ℝ.",
+      "hypotheses": "An index must be interior to the finite coefficient list. The lower guard ensures k−1 denotes the actual predecessor.",
+      "nonvacuity": "For a degree-two polynomial the index 1 is tested. The fixed disproof uses an output whose degree is at least two.",
+      "quantifiers": "For any real polynomial f the predicate tests every natural index k satisfying 1≤k and k<f.natDegree.",
+      "scope_and_credit": "The determinant inequality is Gy’s definition in §1, p. 1, applied on p. 16 to the two polynomial coefficient sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices and zero or constant outputs stay within the claim, with the same interior-index rule on both outputs.",
+      "clause": "joint-universal-claim",
+      "conclusion": "The Lean target asserts the positive conjunction of the two coefficient statements for each admissible input and triple.",
+      "definitions": "E and H are the two symmetric polynomial differences. CoeffLogConcave applies the same adjacent test separately to each.",
+      "dependencies": "The target invokes the strong premise, the two differences and their coefficient predicate. The differences use the prefix evaluation and Mathlib’s symmetric functions.",
+      "hypotheses": "The only antecedents are strong q-log-concavity of x and the three stated inequalities on the natural indices.",
+      "nonvacuity": "The strong premise and index guards are simultaneously attainable. The fixed Trureturing declaration gives a witness with an elementary failure at (3,2,1).",
+      "quantifiers": "For every real polynomial sequence obeying the strong condition, the assertion quantifies over all admissible n,p,j.",
+      "scope_and_credit": "René Gy posed the joint question in §5, p. 16. Trureturing’s later result refutes this exact conjunction through its elementary component.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0526439e4faa6209c05229f620ae64e4c69ea215ed2018ff0608a4f9e70abc87",
+  "repository": "lean4human/L4H-20261210-153807-8EBB-gy-symmetric-triple-product-coefficient-log-concavity",
+  "reviewer_operation": "site-review-D_x7xM-oFBXsihKK7BC5vVszE7hRAMEWwV0v5PpTcik",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover Gy’s p. 16 joint question, its p. 15 coefficientwise order, strong input premise, admissible triple and complete pair of signed differences, and the p. 5 symmetric functions and p. 1 adjacent coefficient inequality. The two decoded language versions retain all these conditions. An auxiliary x₀ represents the printed predecessor boundary, while the finite coefficient list bounds the output test. The target preserves the paper’s question as an open-question registration, with the later Trureturing disproof credited separately.",
+  "source_digest": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840",
+  "target_id": "proposition"
+}
