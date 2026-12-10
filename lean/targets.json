@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153807-8EBB-gy-symmetric-triple-product-coefficient-log-concavity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x=(x_k)$ be as in the assumptions, and write $X_m=(x_1,\\ldots,x_m)$. Let $e_d$ and $h_d$ denote the elementary and complete homogeneous symmetric polynomials of degree $d$, respectively, with $e_0=h_0=1$. For $1\\le j\\le p\\le n$, define\n\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n&=e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&\\quad-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n),\\\\\nH_x^{n,p,j}(q)\n&=h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&\\quad-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}\n$$\n\nA polynomial $f(q)=\\sum_{k=0}^{D}a_k q^k$ has a log-concave coefficient sequence if $a_k^2\\ge a_{k-1}a_{k+1}$ at every interior index $1\\le k<D$, where $D$ is its degree (with the condition vacuous for zero and constant polynomials).\n\nGy asks whether for every such $x$ and every such choice of $n,p,j$, the coefficient sequences of both $E_x^{n,p,j}(q)$ and $H_x^{n,p,j}(q)$ are log-concave.",
+          "title": "Gy’s question on coefficient log-concavity of symmetric polynomial triple-product differences",
+          "value": "The question tests whether strong coefficientwise log-concavity of the input controls inequalities between adjacent coefficients of symmetric polynomial triple-product differences. It extends the analogous questions for special q-Stirling inputs to arbitrary polynomials."
+        },
+        "zh": {
+          "statement": "设 $x=(x_k)$ 满足下列假设，记 $X_m=(x_1,\\ldots,x_m)$。记 $e_d$ 和 $h_d$ 分别为 $d$ 次基本对称多项式和完全齐次对称多项式，并约定 $e_0=h_0=1$。对 $1\\le j\\le p\\le n$，定义\n\n$$\n\\begin{aligned}\nE_x^{n,p,j}(q)\n&=e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&\\quad-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n),\\\\\nH_x^{n,p,j}(q)\n&=h_{n-p}(X_p)h_{p-j}(X_j)h_{n-j}(X_{j+1})\\\\\n&\\quad-h_{n-p}(X_{p+1})h_{p-j}(X_{j+1})h_{n-j}(X_j).\n\\end{aligned}\n$$\n\n称多项式 $f(q)=\\sum_{k=0}^{D}a_k q^k$ 的系数序列为对数凹的，如果对每个内部下标 $1\\le k<D$ 均有 $a_k^2\\ge a_{k-1}a_{k+1}$，其中 $D$ 为多项式的次数（零多项式及常数多项式的条件自动成立）。\n\nGy 提问：对任意满足假设的 $x$ 及任意上述 $n,p,j$，$E_x^{n,p,j}(q)$ 与 $H_x^{n,p,j}(q)$ 的系数序列是否均为对数凹的？",
+          "title": "Gy 关于对称多项式三重乘积差的系数对数凹性问题",
+          "value": "该问题考察输入序列的强逐系数对数凹性是否能控制对称多项式三重乘积差的相邻系数不等式，将针对特定 q-斯特林数输入的同类问题推广至任意多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "René Gy"
+        ],
+        "locator": "§5, printed p. 16 (PDF p. 16), the unnumbered question beginning “More generally, one may ask whether it holds that if”; the order and the definitions of the two differences are in Conjecture 5.1 on p. 15.",
+        "path": "README.md",
+        "prior_credit": "René Gy posed the coefficient question in the published paper. Trureturing subsequently formalized a counterexample to the joint assertion, using the elementary symmetric polynomial difference at n = 3, p = 2, j = 1. The proof is the fixed declaration GyC51Settlement.result. Research and formalization contributions are attributed in the gy26c51 archive and its preregistration record.",
+        "revision": "2b9b5db8cc8b05ba43fe322e4f91d8fef09b6dc5",
+        "sha256": "0da566b72da972b8eac88587568bfe9f9cf3933d58aded25c1f09a40e9bc3840"
+      },
+      "state": "preparing",
+      "target_digest": "9022ae24a4a79a25223636a82d8f20ac645083b237e4cc95bca7e5b88ea03b1d"
+    }
+  }
 }
